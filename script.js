@@ -18,7 +18,8 @@
     displayPhone: '+91 88004 75359',
     cartKey: 'aquapure_cart_v1',
     customerKey: 'aquapure_customer_v1',
-    reviewsKey: 'aquapure_reviews_v1'
+    reviewsKey: 'aquapure_reviews_v1',
+    lastOrderKey: 'aquapure_lastorder_v1'
   };
 
   /* ---------------------------------------------------------
@@ -304,6 +305,9 @@
       '<div class="cart-footer">' +
       '<div class="d-flex justify-content-between align-items-center mb-1"><span class="fw-semibold text-muted">Subtotal</span><span class="fw-bold fs-4 text-primary" id="cartTotal">₹0</span></div>' +
       '<div class="small text-muted mb-3"><i class="fa-solid fa-truck-fast text-primary me-1"></i>Delivery details are confirmed with you on WhatsApp.</div>' +
+      '<div id="lastOrderStrip" class="last-order d-none"><div class="lo-text"><small>Last order sent</small><b id="loText"></b></div>' +
+      '<button type="button" class="btn btn-sm btn-outline-danger" data-cancel-last><i class="fa-solid fa-ban me-1"></i>Cancel Order</button>' +
+      '<button type="button" class="lo-close" data-dismiss-last aria-label="Hide"><i class="fa-solid fa-xmark"></i></button></div>' +
       '<button type="button" class="btn btn-whatsapp w-100 mb-2" id="cartCheckoutBtn"><i class="fa-brands fa-whatsapp me-2"></i>Place Order on WhatsApp</button>' +
       '<div class="d-flex gap-2"><a href="products.html" class="btn btn-outline-primary btn-sm flex-fill">Continue Shopping</a>' +
       '<button type="button" class="btn btn-outline-danger btn-sm flex-fill" id="cartClearBtn"><i class="fa-solid fa-trash-can me-1"></i>Clear Cart</button></div>' +
@@ -312,23 +316,63 @@
       /* ---- Order modal ---- */
       '<div class="modal fade order-modal" id="orderModal" tabindex="-1" aria-labelledby="orderTitle" aria-hidden="true">' +
       '<div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-lg-down"><div class="modal-content">' +
-      '<div class="modal-header"><div><h5 class="modal-title fw-bold" id="orderTitle"><i class="fa-solid fa-droplet me-2"></i>Place Your Water Order</h5>' +
-      '<div class="small opacity-75">Fill in your details – your order opens in WhatsApp and you press Send.</div></div>' +
+      '<div class="modal-header"><div><h5 class="modal-title fw-bold" id="orderTitle"><i class="fa-solid fa-droplet me-2"></i><span id="orderTitleText">Place Your Water Order</span></h5>' +
+      '<div class="small opacity-75" id="orderSub">Fill in your details – your order opens in WhatsApp and you press Send.</div></div>' +
       '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>' +
       '<div class="modal-body" id="orderBody">' +
 
       /* success panel */
-      '<div id="orderSuccess" class="success-panel d-none">' +
-      '<div class="check"><i class="fa-solid fa-check"></i></div>' +
-      '<h4 class="fw-bold text-success">Your order message is ready!</h4>' +
-      '<p class="text-muted mb-3">WhatsApp should have opened with your complete order. <strong>Review it and tap Send</strong> to confirm.<br>' +
-      'If WhatsApp did not open, use the button below.</p>' +
-      '<div class="msg-preview mb-3" id="msgPreview"></div>' +
-      '<div class="d-flex flex-wrap gap-2 justify-content-center">' +
-      '<a id="waOpenLink" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp me-2"></i>Open WhatsApp Again</a>' +
-      '<button type="button" class="btn btn-outline-primary" id="copyMsgBtn"><i class="fa-regular fa-copy me-2"></i>Copy Message</button>' +
-      '<button type="button" class="btn btn-outline-secondary" id="editOrderBtn"><i class="fa-solid fa-pen me-2"></i>Edit Order</button>' +
-      '<button type="button" class="btn btn-primary" id="doneOrderBtn"><i class="fa-solid fa-broom me-2"></i>Done – Clear Cart</button></div></div>' +
+      '<div id="orderSuccess" class="d-none">' +
+      '<div class="order-steps" aria-label="Order progress">' +
+      '<div class="o-step done"><span><i class="fa-solid fa-check"></i></span><small>Details</small></div><div class="o-line done"></div>' +
+      '<div class="o-step active"><span><i class="fa-brands fa-whatsapp"></i></span><small>Send</small></div><div class="o-line"></div>' +
+      '<div class="o-step"><span><i class="fa-solid fa-truck-fast"></i></span><small>Confirmed</small></div></div>' +
+      '<div class="row g-4 align-items-start">' +
+      '<div class="col-lg-6 order-2 order-lg-1">' +
+      '<div class="ready-head"><div class="check"><i class="fa-solid fa-check"></i></div><div><h4>Your order message is ready!</h4>' +
+      '<p>WhatsApp opens with the message shown here. <strong>Press the Send button</strong> inside WhatsApp to place your order.</p></div></div>' +
+      '<div class="order-id-chip"><i class="fa-solid fa-hashtag"></i><span>Order ID</span><b id="orderIdText">-</b></div>' +
+      '<div class="sum-card" id="sumCard"></div>' +
+      '<a id="waOpenLink" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg w-100 btn-send-wa"><i class="fa-brands fa-whatsapp me-2"></i>Send on WhatsApp</a>' +
+      '<div class="small text-muted text-center mt-2 mb-3">WhatsApp did not open? Tap the green button above.</div>' +
+      '<div class="row g-2">' +
+      '<div class="col-6"><button type="button" class="btn btn-outline-primary w-100 btn-sm" id="copyMsgBtn"><i class="fa-regular fa-copy me-2"></i>Copy Message</button></div>' +
+      '<div class="col-6"><button type="button" class="btn btn-outline-secondary w-100 btn-sm" id="editOrderBtn"><i class="fa-solid fa-pen me-2"></i>Edit Order</button></div>' +
+      '<div class="col-6"><button type="button" class="btn btn-outline-danger w-100 btn-sm" id="cancelSentBtn"><i class="fa-solid fa-ban me-2"></i>Cancel Order</button></div>' +
+      '<div class="col-6"><button type="button" class="btn btn-primary w-100 btn-sm" id="doneOrderBtn"><i class="fa-solid fa-circle-check me-2"></i>Done</button></div>' +
+      '</div></div>' +
+      '<div class="col-lg-6 order-1 order-lg-2"><div class="wa-phone">' +
+      '<div class="wa-bar"><img src="images/logo.svg" alt=""><div class="flex-grow-1"><b>AquaPure Water Supply</b><small>' + CONFIG.displayPhone + ' &middot; Business</small></div><i class="fa-solid fa-phone"></i></div>' +
+      '<div class="wa-chat"><div class="wa-day">Today</div>' +
+      '<div class="wa-bubble"><div class="wa-msg" id="msgPreview"></div><div class="wa-meta"><span id="msgTime"></span><i class="fa-solid fa-check-double"></i></div></div></div>' +
+      '<div class="wa-input"><span>Press Send in WhatsApp</span><i class="fa-solid fa-paper-plane"></i></div>' +
+      '</div></div>' +
+      '</div></div>' +
+
+      /* cancel panel */
+      '<div id="cancelPanel" class="cancel-panel d-none">' +
+      '<div class="cancel-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>' +
+      '<h4 class="fw-bold">Cancel this order?</h4>' +
+      '<p class="text-muted">A cancellation request opens in WhatsApp. <strong>Press Send there</strong> and we will cancel your order.</p>' +
+      '<div class="order-id-chip mx-auto"><i class="fa-solid fa-hashtag"></i><span>Order ID</span><b id="cancelIdText">-</b></div>' +
+      '<div class="sum-card text-start" id="cancelSum"></div>' +
+      '<div class="text-start"><label class="form-label req" for="cancelReason">Reason for cancellation</label>' +
+      '<select class="form-select mb-3" id="cancelReason"><option value="">Select a reason</option><option>Ordered by mistake</option><option>Want to change products / quantity</option>' +
+      '<option>Wrong delivery address</option><option>Need delivery at another time</option><option>Found another option</option><option>Other reason</option></select>' +
+      '<label class="form-label" for="cancelNote">Extra note (optional)</label><textarea class="form-control mb-3" id="cancelNote" rows="2" maxlength="200" placeholder="Anything you want to tell us"></textarea></div>' +
+      '<div class="d-grid gap-2"><button type="button" class="btn btn-danger btn-lg" id="confirmCancelBtn"><i class="fa-brands fa-whatsapp me-2"></i>Yes, Send Cancellation on WhatsApp</button>' +
+      '<button type="button" class="btn btn-light" id="keepOrderBtn"><i class="fa-solid fa-arrow-left me-2"></i>No, Keep My Order</button></div></div>' +
+
+      /* cancelled panel */
+      '<div id="cancelledPanel" class="cancel-panel d-none">' +
+      '<div class="cancel-icon done"><i class="fa-solid fa-ban"></i></div>' +
+      '<h4 class="fw-bold">Cancellation message ready</h4>' +
+      '<p class="text-muted">Order <strong id="cancelledId"></strong> &ndash; press <strong>Send</strong> in WhatsApp to confirm the cancellation.</p>' +
+      '<div class="wa-phone mb-3 text-start"><div class="wa-chat"><div class="wa-bubble"><div class="wa-msg" id="cancelMsgPreview"></div>' +
+      '<div class="wa-meta"><span id="cancelMsgTime"></span><i class="fa-solid fa-check-double"></i></div></div></div></div>' +
+      '<div class="d-grid gap-2"><a id="cancelOpenLink" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg"><i class="fa-brands fa-whatsapp me-2"></i>Send Cancellation on WhatsApp</a>' +
+      '<div class="row g-2"><div class="col-6"><button type="button" class="btn btn-outline-primary w-100" id="newOrderBtn"><i class="fa-solid fa-plus me-2"></i>New Order</button></div>' +
+      '<div class="col-6"><button type="button" class="btn btn-light w-100" data-bs-dismiss="modal">Close</button></div></div></div></div>' +
 
       /* form */
       '<form id="orderForm" novalidate autocomplete="on"><div class="row g-3">' +
@@ -380,6 +424,7 @@
       '<div class="form-section"><div class="form-section-title"><i class="fa-solid fa-message"></i>Special Instructions</div>' +
       '<textarea class="form-control" id="instructions" rows="3" maxlength="300" placeholder="Preferred delivery time, floor / gate details, call before arriving..."></textarea></div>' +
       '<button type="submit" class="btn btn-whatsapp btn-lg w-100" id="submitOrderBtn"><i class="fa-brands fa-whatsapp me-2"></i>Order Now – Place Order on WhatsApp</button>' +
+      '<button type="button" class="btn btn-outline-danger w-100 mt-2" id="cancelFormBtn"><i class="fa-solid fa-ban me-2"></i>Cancel Order</button>' +
       '<div class="small text-muted text-center mt-2"><i class="fa-solid fa-lock me-1"></i>Nothing is sent automatically. You review the message in WhatsApp and press Send.</div>' +
       '</div>' +
 
@@ -456,8 +501,11 @@
     showOrderForm();
     restoreCustomer();
     renderOrder();
-    const modalEl = $('#orderModal');
-    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+    showOrderModal();
+  }
+
+  function showOrderModal() {
+    const modal = bootstrap.Modal.getOrCreateInstance($('#orderModal'));
     const canvasEl = $('#cartCanvas');
     if (canvasEl.classList.contains('show')) {
       canvasEl.addEventListener('hidden.bs.offcanvas', () => modal.show(), { once: true });
@@ -467,10 +515,7 @@
     }
   }
 
-  function showOrderForm() {
-    $('#orderForm').classList.remove('d-none');
-    $('#orderSuccess').classList.add('d-none');
-  }
+  function showOrderForm() { showPanel('form'); }
 
   function commitOrderChange() {
     if (order.source === 'cart') { cart = order.items.map((i) => ({ id: i.id, qty: i.qty })); saveCart(); }
@@ -536,9 +581,10 @@
   }
 
   /* ---- WhatsApp message ---- */
-  function buildOrderMessage(d, items, total) {
+  function buildOrderMessage(d, items, total, id) {
     const L = [];
     L.push('NEW WATER ORDER');
+    if (id) L.push('Order ID: ' + id);
     L.push('Customer Name: ' + d.name);
     L.push('Phone Number: +91 ' + d.phone);
     L.push('WhatsApp Number: +91 ' + d.whatsapp);
@@ -576,24 +622,179 @@
     return 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(message);
   }
 
+  /* ---- order id, preview and panels ---- */
+  const PANELS = { form: '#orderForm', success: '#orderSuccess', cancel: '#cancelPanel', cancelled: '#cancelledPanel' };
+  const PANEL_TEXT = {
+    form: ['Place Your Water Order', 'Fill in your details – your order opens in WhatsApp and you press Send.'],
+    success: ['Send Your Order', 'Last step – press Send inside WhatsApp.'],
+    cancel: ['Cancel Order', 'Tell us why, then send the cancellation on WhatsApp.'],
+    cancelled: ['Cancellation Request', 'Press Send in WhatsApp to confirm.']
+  };
+
+  function showPanel(name) {
+    Object.keys(PANELS).forEach((k) => $(PANELS[k]).classList.toggle('d-none', k !== name));
+    $('#orderTitleText').textContent = PANEL_TEXT[name][0];
+    $('#orderSub').textContent = PANEL_TEXT[name][1];
+    $('#orderBody').scrollTop = 0;
+  }
+
+  function genOrderId() {
+    const n = new Date();
+    const p = (x) => String(x).padStart(2, '0');
+    return 'AP' + String(n.getFullYear()).slice(2) + p(n.getMonth() + 1) + p(n.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
+  }
+
+  function formatPreview(msg) {
+    return msg.split('\n').map((line, idx) => {
+      if (idx === 0) return '<div class="wa-line wa-title">' + esc(line) + '</div>';
+      if (/^---/.test(line)) return '<div class="wa-line wa-sep">' + esc(line.replace(/-/g, '').trim()) + '</div>';
+      const m = line.match(/^([^:]{2,30}):\s?(.*)$/);
+      if (m) {
+        const val = /^https?:\/\//.test(m[2]) ? '<span class="wa-link">' + esc(m[2]) + '</span>' : esc(m[2]);
+        return '<div class="wa-line"><b>' + esc(m[1]) + ':</b> ' + val + '</div>';
+      }
+      return '<div class="wa-line">' + esc(line) + '</div>';
+    }).join('');
+  }
+
+  function sumHTML(rec) {
+    return rec.items.map((i) => '<div class="sum-row"><span>' + i.qty + ' × ' + esc(i.name) + '</span><b>' + money(i.amount) + '</b></div>').join('') +
+      '<div class="sum-row total"><span>Total Amount</span><b>' + money(rec.total) + '</b></div>' +
+      (rec.place ? '<div class="sum-place"><i class="fa-solid fa-location-dot"></i><span>' + esc(rec.place) + '</span></div>' : '');
+  }
+
+  const nowTime = () => new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+  function openWhatsApp(url) {
+    const win = window.open(url, '_blank');
+    if (win) { try { win.opener = null; } catch (err) { /* ignore */ } return true; }
+    showToast('Pop-up blocked – tap the green WhatsApp button.', { type: 'warning', delay: 5000 });
+    return false;
+  }
+
+  function fillSuccess() {
+    const rec = order.current;
+    $('#orderIdText').textContent = rec.id;
+    $('#sumCard').innerHTML = sumHTML(rec);
+    $('#msgPreview').innerHTML = formatPreview(order.message);
+    $('#msgTime').textContent = nowTime();
+    $('#waOpenLink').href = order.url;
+    $('#doneOrderBtn').innerHTML = '<i class="fa-solid fa-circle-check me-2"></i>' + (order.source === 'cart' ? 'Done – Clear Cart' : 'Done');
+  }
+
   function submitOrder(e) {
     e.preventDefault();
     if (!validateOrder()) return;
     const data = collectOrderData();
     const total = itemsTotal(order.items);
-    const message = buildOrderMessage(data, order.items, total);
+    const id = genOrderId();
+    const message = buildOrderMessage(data, order.items, total, id);
     const url = whatsappUrl(message);
     saveCustomer(data);
 
-    const win = window.open(url, '_blank');
-    if (win) { try { win.opener = null; } catch (err) { /* ignore */ } }
-    else showToast('Pop-up blocked – tap "Open WhatsApp Again" below.', { type: 'warning', delay: 5000 });
+    const record = {
+      id, name: data.name, phone: data.phone, total, time: Date.now(), status: 'sent',
+      place: [data.house, data.area, data.city].filter(Boolean).join(', ') + ' - ' + data.pin,
+      items: order.items.map((i) => ({ name: getProduct(i.id).name, qty: i.qty, amount: getProduct(i.id).price * i.qty }))
+    };
+    order.current = record; order.message = message; order.url = url;
+    storageSet(CONFIG.lastOrderKey, record);
+    renderLastOrder();
 
-    $('#msgPreview').textContent = message;
-    $('#waOpenLink').href = url;
-    $('#orderForm').classList.add('d-none');
-    $('#orderSuccess').classList.remove('d-none');
-    $('#orderBody').scrollTop = 0;
+    openWhatsApp(url);
+    fillSuccess();
+    showPanel('success');
+  }
+
+  /* ---- cancel order ---- */
+  function renderLastOrder() {
+    const strip = $('#lastOrderStrip');
+    if (!strip) return;
+    const rec = storageGet(CONFIG.lastOrderKey, null);
+    const show = !!(rec && rec.status === 'sent');
+    strip.classList.toggle('d-none', !show);
+    if (show) $('#loText').textContent = rec.id + ' · ' + money(rec.total);
+  }
+
+  function openCancelPanel(rec, from) {
+    order.cancelling = rec;
+    order.cancelFrom = from;
+    $('#cancelIdText').textContent = rec.id;
+    $('#cancelSum').innerHTML = sumHTML(rec);
+    $('#cancelReason').value = '';
+    $('#cancelReason').classList.remove('is-invalid');
+    $('#cancelNote').value = '';
+    showPanel('cancel');
+  }
+
+  function sendCancellation() {
+    const rec = order.cancelling;
+    if (!rec) return;
+    const reasonEl = $('#cancelReason');
+    if (!reasonEl.value) {
+      reasonEl.classList.add('is-invalid');
+      reasonEl.focus();
+      showToast('Please select a reason for cancellation.', { type: 'danger' });
+      return;
+    }
+    const note = $('#cancelNote').value.trim();
+    const msg = [
+      'ORDER CANCELLATION REQUEST',
+      'Order ID: ' + rec.id,
+      'Customer Name: ' + rec.name,
+      'Phone Number: +91 ' + rec.phone,
+      'Order Total: ₹' + Number(rec.total).toLocaleString('en-IN'),
+      'Reason: ' + reasonEl.value,
+      'Note: ' + (note || 'None'),
+      'Please cancel this order.'
+    ].join('\n');
+    const url = whatsappUrl(msg);
+    openWhatsApp(url);
+    rec.status = 'cancelled';
+    storageSet(CONFIG.lastOrderKey, rec);
+    renderLastOrder();
+    $('#cancelledId').textContent = rec.id;
+    $('#cancelMsgPreview').innerHTML = formatPreview(msg);
+    $('#cancelMsgTime').textContent = nowTime();
+    $('#cancelOpenLink').href = url;
+    showPanel('cancelled');
+  }
+
+  function initCancelFlow() {
+    if (!$('#cancelPanel')) return;
+    // before sending: just discard the order form
+    $('#cancelFormBtn').addEventListener('click', () => {
+      if (!window.confirm('Cancel this order? Nothing has been sent to WhatsApp yet.')) return;
+      if (order.source === 'direct') order.items = [];
+      bootstrap.Modal.getOrCreateInstance($('#orderModal')).hide();
+      showToast('Order cancelled. Nothing was sent.' + (order.source === 'cart' && cart.length ? ' Your cart items are still saved.' : ''), { type: 'warning', delay: 3500 });
+    });
+    // after sending: send a cancellation request on WhatsApp
+    $('#cancelSentBtn').addEventListener('click', () => { if (order.current) openCancelPanel(order.current, 'success'); });
+    $('#confirmCancelBtn').addEventListener('click', sendCancellation);
+    $('#cancelReason').addEventListener('change', (e) => e.target.classList.remove('is-invalid'));
+    $('#keepOrderBtn').addEventListener('click', () => {
+      if (order.cancelFrom === 'success') showPanel('success');
+      else bootstrap.Modal.getOrCreateInstance($('#orderModal')).hide();
+    });
+    $('#newOrderBtn').addEventListener('click', () => {
+      order.source = 'cart';
+      order.items = cart.map((i) => ({ id: i.id, qty: i.qty }));
+      renderOrder();
+      showPanel('form');
+    });
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-cancel-last]')) {
+        const rec = storageGet(CONFIG.lastOrderKey, null);
+        if (!rec || rec.status !== 'sent') { showToast('No active order to cancel.', { type: 'primary' }); renderLastOrder(); return; }
+        openCancelPanel(rec, 'strip');
+        showOrderModal();
+      } else if (e.target.closest('[data-dismiss-last]')) {
+        const rec = storageGet(CONFIG.lastOrderKey, null);
+        if (rec) { rec.status = 'closed'; storageSet(CONFIG.lastOrderKey, rec); }
+        renderLastOrder();
+      }
+    });
   }
 
   async function copyText(text) {
@@ -748,7 +949,7 @@
 
     // success panel buttons
     $('#copyMsgBtn').addEventListener('click', async () => {
-      const ok = await copyText($('#msgPreview').textContent);
+      const ok = await copyText(order.message || '');
       showToast(ok ? 'Order message copied.' : 'Could not copy – please select the text manually.', { type: ok ? 'success' : 'danger', delay: 1800 });
     });
     $('#editOrderBtn').addEventListener('click', showOrderForm);
@@ -936,6 +1137,8 @@
     initFeaturedProducts();
     initProductsPage();
     initOrderForm();
+    initCancelFlow();
+    renderLastOrder();
     initReviews();
     initEnquiry();
     initCounters();
