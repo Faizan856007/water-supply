@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AquaPure Water Supply – Pure Drinking Water Delivered to Your Door</title>
+  <meta name="description" content="Order sealed, purified drinking water – 250ml bottles to 20 litre jars – and get doorstep delivery. Order in seconds on WhatsApp.">
+  <meta name="theme-color" content="#0b63ce">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar navbar-expand-lg fixed-top site-nav">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="index.html"><img src="images/logo.svg" alt=""><span>Aqua<em>Pure</em></span></a>
+      <div class="d-flex align-items-center gap-2 ms-auto order-lg-3">
+        <button class="cart-btn" type="button" data-open-cart aria-label="Open cart">
+          <i class="fa-solid fa-cart-shopping"></i><span class="cart-badge d-none">0</span>
+        </button>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars fs-4 text-primary"></i>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+        <ul class="navbar-nav mx-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><button type="button" class="btn btn-primary" data-open-order><i class="fa-brands fa-whatsapp me-2"></i>Order Now</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <header class="hero">
+    <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="container position-relative">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="hero-badge mb-3"><i class="fa-solid fa-droplet"></i> Pure &bull; Fresh &bull; Delivered</span>
+          <h1 class="mb-3">Pure Drinking Water, <span>Delivered to Your Doorstep</span></h1>
+          <p class="lead mb-4">From a 250&nbsp;ml bottle to a 20&nbsp;litre jar &ndash; choose your pack, share your location and place your order on WhatsApp in under a minute.</p>
+          <div class="d-flex flex-wrap gap-3 btn-row">
+            <button type="button" class="btn btn-light-pill btn-lg" data-open-order><i class="fa-brands fa-whatsapp me-2 text-success"></i>Order on WhatsApp</button>
+            <a href="products.html" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-bottle-water me-2"></i>View Products</a>
+          </div>
+          <ul class="hero-points">
+            <li><i class="fa-solid fa-circle-check"></i>Sealed &amp; hygienic</li>
+            <li><i class="fa-solid fa-circle-check"></i>Doorstep delivery</li>
+            <li><i class="fa-solid fa-circle-check"></i>Easy WhatsApp ordering</li>
+          </ul>
+        </div>
+        <div class="col-lg-6 hero-art">
+          <img src="images/hero.svg" alt="AquaPure water bottles and jar" width="600" height="500">
+        </div>
+      </div>
+    </div>
+    <div class="wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#ffffff" d="M0,40 C240,100 480,0 720,40 C960,80 1200,10 1440,50 L1440,90 L0,90 Z"></path></svg>
+    </div>
+  </header>
+
+  <!-- ===== Stats (sample numbers – edit freely) ===== -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-6 col-lg-3 reveal"><div class="stat-card"><div class="num" data-count="1000" data-suffix="+">0</div><div class="lbl">Happy Customers</div></div></div>
+        <div class="col-6 col-lg-3 reveal d1"><div class="stat-card"><div class="num" data-count="6">0</div><div class="lbl">Pack Sizes</div></div></div>
+        <div class="col-6 col-lg-3 reveal d2"><div class="stat-card"><div class="num" data-count="100" data-suffix="%">0</div><div class="lbl">Sealed Packs</div></div></div>
+        <div class="col-6 col-lg-3 reveal d3"><div class="stat-card"><div class="num" data-count="7" data-suffix=" Days">0</div><div class="lbl">Service a Week</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Shop by type ===== -->
+  <section class="section pb-0">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="section-eyebrow">Shop by type</span>
+        <h2 class="section-title">Find the Right Pack</h2>
+        <div class="title-bar"></div>
+      </div>
+      <div class="row g-3 g-lg-4">
+        <div class="col-6 col-lg-3 reveal"><a class="cat-tile" href="products.html?cat=bottle"><i class="fa-solid fa-bottle-water"></i><strong>Bottles</strong><span>250 ml &ndash; 2 Litre</span></a></div>
+        <div class="col-6 col-lg-3 reveal d1"><a class="cat-tile" href="products.html?cat=can"><i class="fa-solid fa-jug-detergent"></i><strong>Water Cans</strong><span>5 Litre</span></a></div>
+        <div class="col-6 col-lg-3 reveal d2"><a class="cat-tile" href="products.html?cat=jar"><i class="fa-solid fa-glass-water"></i><strong>Water Jars</strong><span>20 Litre</span></a></div>
+        <div class="col-6 col-lg-3 reveal d3"><a class="cat-tile" href="products.html"><i class="fa-solid fa-border-all"></i><strong>All Products</strong><span>Browse everything</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Featured products ===== -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="section-eyebrow">Our Products</span>
+        <h2 class="section-title">Fresh Water in Every Size</h2>
+        <p class="section-sub">Add products to your cart or tap <strong>Order Now</strong> to place a single-product order straight away.</p>
+        <div class="title-bar"></div>
+      </div>
+      <div class="row g-4" id="featuredGrid"></div>
+      <div class="text-center mt-5 reveal">
+        <a href="products.html" class="btn btn-outline-primary btn-lg">Search &amp; Filter All Products <i class="fa-solid fa-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Why us ===== -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="section-eyebrow">Why AquaPure</span>
+        <h2 class="section-title">Clean Water You Can Trust</h2>
+        <div class="title-bar"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 reveal"><div class="feature-card"><div class="icon-circle"><i class="fa-solid fa-shield-heart"></i></div><h3>Purified &amp; Quality Checked</h3><p>Water is filtered, treated and checked before every batch is packed.</p></div></div>
+        <div class="col-md-6 col-lg-4 reveal d1"><div class="feature-card"><div class="icon-circle"><i class="fa-solid fa-box-open"></i></div><h3>Sealed &amp; Hygienic Packing</h3><p>Every bottle, can and jar is sealed so it reaches you fresh and untouched.</p></div></div>
+        <div class="col-md-6 col-lg-4 reveal d2"><div class="feature-card"><div class="icon-circle"><i class="fa-solid fa-truck-fast"></i></div><h3>Doorstep Delivery</h3><p>Get your water brought to your home, shop or office &ndash; no lifting needed.</p></div></div>
+        <div class="col-md-6 col-lg-4 reveal"><div class="feature-card"><div class="icon-circle"><i class="fa-brands fa-whatsapp"></i></div><h3>Order on WhatsApp</h3><p>Your complete order is prepared as a WhatsApp message &ndash; just press Send.</p></div></div>
+        <div class="col-md-6 col-lg-4 reveal d1"><div class="feature-card"><div class="icon-circle"><i class="fa-solid fa-location-crosshairs"></i></div><h3>Share Live Location</h3><p>One tap adds your Google Maps location so we can find your door fast.</p></div></div>
+        <div class="col-md-6 col-lg-4 reveal d2"><div class="feature-card"><div class="icon-circle"><i class="fa-solid fa-indian-rupee-sign"></i></div><h3>Clear, Fair Pricing</h3><p>See the price and your total before you order &ndash; no surprises.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How it works ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="section-eyebrow">How it works</span>
+        <h2 class="section-title">Order in 4 Easy Steps</h2>
+        <div class="title-bar"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3 reveal"><div class="step-card"><div class="step-num">1</div><h3>Pick Your Water</h3><p>Choose the size and quantity you need.</p></div></div>
+        <div class="col-sm-6 col-lg-3 reveal d1"><div class="step-card"><div class="step-num">2</div><h3>Add Address</h3><p>Fill your address or tap &ldquo;Get My Current Location&rdquo;.</p></div></div>
+        <div class="col-sm-6 col-lg-3 reveal d2"><div class="step-card"><div class="step-num">3</div><h3>Send on WhatsApp</h3><p>Your order message opens &ndash; review and press Send.</p></div></div>
+        <div class="col-sm-6 col-lg-3 reveal d3"><div class="step-card"><div class="step-num">4</div><h3>Get Delivery</h3><p>We confirm on WhatsApp and deliver to your door.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reviews (sample reviews – replace with real ones) ===== -->
+  <section class="section section-soft" id="reviews">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="section-eyebrow">Customer Reviews</span>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="title-bar mb-4"></div>
+        <div class="rating-summary">
+          <strong id="avgRating">4.8</strong><span id="avgStars"></span><span class="text-muted small"><span id="reviewCount">0</span> reviews</span>
+        </div>
+      </div>
+      <div class="row g-4" id="reviewsList"></div>
+      <div class="text-center mt-5 reveal">
+        <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#reviewModal"><i class="fa-solid fa-pen-to-square me-2"></i>Write a Review</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band text-center reveal">
+        <h2 class="fw-bold mb-2">Thirsty? Get Fresh Water Today</h2>
+        <p class="mb-4 opacity-75">Place your order on WhatsApp in under a minute.</p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center">
+          <button type="button" class="btn btn-light-pill btn-lg" data-open-order><i class="fa-brands fa-whatsapp me-2 text-success"></i>Order Now</button>
+          <a href="tel:+918800475359" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-phone me-2"></i>+91 88004 75359</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="brand-logo mb-3 text-white" href="index.html"><img src="images/logo.svg" alt=""><span>Aqua<em>Pure</em></span></a>
+          <p class="mt-3 pe-lg-4">Pure, sealed drinking water delivered to your home, shop and office. Order quickly and easily on WhatsApp.</p>
+          <a href="https://wa.me/918800475359" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm"><i class="fa-brands fa-whatsapp me-2"></i>Chat on WhatsApp</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Products</h5>
+          <ul class="footer-links">
+            <li><a href="products.html?cat=bottle">Water Bottles</a></li>
+            <li><a href="products.html?cat=can">5 Litre Can</a></li>
+            <li><a href="products.html?cat=jar">20 Litre Jar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5>Contact Us</h5>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+918800475359">+91 88004 75359</a></li>
+            <li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/918800475359" target="_blank" rel="noopener">WhatsApp: +91 88004 75359</a></li>
+            <li><i class="fa-solid fa-truck-fast"></i><span>Doorstep delivery &ndash; order anytime on WhatsApp</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; <span class="js-year">2026</span> AquaPure Water Supply. All rights reserved.</span>
+        <span>Made with <i class="fa-solid fa-droplet text-info"></i> for clean water</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Review modal ===== -->
+  <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:20px;">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold text-primary" id="reviewTitle"><i class="fa-solid fa-star me-2" style="color:var(--gold)"></i>Write a Review</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="reviewForm" novalidate>
+          <div class="modal-body">
+            <div class="mb-3"><label class="form-label" for="rvName">Your Name</label><input type="text" class="form-control" id="rvName" required maxlength="40"><div class="invalid-feedback">Please enter your name.</div></div>
+            <div class="mb-3"><label class="form-label" for="rvRole">You are a (optional)</label><input type="text" class="form-control" id="rvRole" maxlength="40" placeholder="e.g. Home customer, Shop owner"></div>
+            <div class="mb-3"><label class="form-label" for="rvRating">Rating</label>
+              <select class="form-select" id="rvRating" required>
+                <option value="">Select rating</option>
+                <option value="5">5 &ndash; Excellent</option><option value="4">4 &ndash; Very good</option><option value="3">3 &ndash; Good</option><option value="2">2 &ndash; Fair</option><option value="1">1 &ndash; Poor</option>
+              </select><div class="invalid-feedback">Please choose a rating.</div></div>
+            <div class="mb-1"><label class="form-label" for="rvText">Your Review</label><textarea class="form-control" id="rvText" rows="3" required minlength="10" maxlength="250"></textarea><div class="invalid-feedback">Please write at least 10 characters.</div></div>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane me-2"></i>Submit Review</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
